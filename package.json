@@ -27,7 +27,7 @@
   },
   "homepage": "https://github.com/robelyinager12-web/Smart-Agriculture-App#readme",
   "dependencies": {
-    "@prisma/client": "^7.10.1",
+    "@prisma/client": "^6.19.3",
     "bcrypt": "^6.0.0",
     "cloudinary": "^2.11.0",
     "compression": "^1.8.2",
@@ -40,7 +40,7 @@
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.12.1",
     "multer": "^2.5.0",
-    "prisma": "^8.0.0-rc.36",
+    "prisma": "^6.19.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
