@@ -12,7 +12,7 @@ const include = {
   seller: { select: { id: true, fullName: true, phone: true } },
 };
 
-const access = (actor: Actor) =>
+const access = (actor: Actor): any =>
   actor.role === "ADMIN" ? {} : { OR: [{ buyerId: actor.id }, { sellerId: actor.id }] };
 
 export async function create(buyer: Actor, data: { items: { productId: string; quantity: number }[]; deliveryAddress?: string; note?: string }) {

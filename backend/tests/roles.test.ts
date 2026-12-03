@@ -60,7 +60,7 @@ describe("ownership and roles", () => {
     expect(p.status).toBe(201);
     productId = p.body.id;
 
-    expect((await request(app).put(`/api/products/${productId}`).set(as("farmerB")).send({ name: "x" })).status).toBe(404);
+    expect((await request(app).put(`/api/products/${productId}`).set(as("farmerB")).send({ name: "Hacked name" })).status).toBe(404);
 
     const tooMuch = await request(app).post("/api/orders").set(as("buyer")).send({ items: [{ productId, quantity: 999 }] });
     expect(tooMuch.status).toBe(409);
