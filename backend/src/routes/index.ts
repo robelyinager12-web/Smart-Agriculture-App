@@ -14,6 +14,7 @@ import diseaseRoutes from "./disease.routes";
 import fertilizerRoutes from "./fertilizer.routes";
 import resourceRoutes from "./resource.routes";
 import adminRoutes from "./admin.routes";
+import aiRoutes from "./ai.routes";
 
 const router = Router();
 router.use("/auth", authRoutes);
@@ -31,4 +32,5 @@ router.use("/disease", diseaseRoutes);
 router.use("/fertilizer", fertilizerRoutes);
 router.use("/resources", resourceRoutes);
 router.use("/admin", adminRoutes);
+router.use("/ai", aiRoutes);
 export default router;

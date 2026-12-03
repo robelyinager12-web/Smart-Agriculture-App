@@ -22,7 +22,7 @@ async function callAi(imageUrl: string) {
   try {
     res = await fetch(`${env.AI_SERVICE_URL}/predict`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-AI-Key": env.AI_SERVICE_KEY ?? "" },
       body: JSON.stringify({ image_url: imageUrl }),
       signal: AbortSignal.timeout(60000), // free hosting can need a long cold start
     });
