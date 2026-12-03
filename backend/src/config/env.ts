@@ -11,6 +11,10 @@ const schema = z.object({
   JWT_REFRESH_EXPIRES: z.string().default("30d"),
   CORS_ORIGINS: z.string().default("*"),
   OPENWEATHER_API_KEY: z.string().optional(),
+  CLOUDINARY_CLOUD_NAME: z.string().optional(),
+  CLOUDINARY_API_KEY: z.string().optional(),
+  CLOUDINARY_API_SECRET: z.string().optional(),
+  AI_SERVICE_URL: z.string().optional(),
 });
 
 export const env = schema.parse(process.env);

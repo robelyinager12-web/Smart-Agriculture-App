@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
+import multer from "multer";
 import { Prisma } from "@prisma/client";
 import { ApiError } from "../utils/apiError";
 import { env } from "../config/env";
@@ -13,6 +14,10 @@ export const errorHandler = (err: unknown, _req: Request, res: Response, _next: 
       message: "Validation failed",
       errors: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })),
     });
+  }
+  if (err instanceof multer.MulterError) {
+    const tooBig = err.code === "LIMIT_FILE_SIZE";
+    return res.status(tooBig ? 413 : 400).json({ message: tooBig ? "Image is too large (max 5 MB)" : "Invalid upload" });
   }
   if (err instanceof ApiError) {
     return res.status(err.status).json({ message: err.message, details: err.details });
