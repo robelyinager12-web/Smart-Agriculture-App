@@ -1,4 +1,4 @@
-import type { Tip } from "@/types";
+import type { Category, Tip } from "@/types";
 import type { Lang, TFn } from "./index";
 
 export function wxLabel(t: TFn, condition?: string, fallback?: string): string {
@@ -14,3 +14,12 @@ export function dayName(t: TFn, isoDate: string): string {
 }
 
 export const tipText = (lang: Lang, tip: Tip) => (lang === "am" ? tip.am : tip.en);
+
+export function unitLabel(t: TFn, unit: string): string {
+  const key = `unit.${unit}`;
+  const v = t(key);
+  return v === key ? unit : v;
+}
+
+export const categoryName = (lang: Lang, c?: Category | null): string =>
+  !c ? "" : lang === "am" && c.nameAm ? c.nameAm : c.nameEn;

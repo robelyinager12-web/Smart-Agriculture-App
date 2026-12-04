@@ -6,12 +6,14 @@ import { enMore } from "./en.more";
 import { amMore } from "./am.more";
 import { enFarm } from "./en.farm";
 import { amFarm } from "./am.farm";
+import { enMarket } from "./en.market";
+import { amMarket } from "./am.market";
 
 export type Lang = "en" | "am";
 export type TFn = (key: string) => string;
 
-const en = { ...enBase, ...enMore, ...enFarm };
-const am = { ...amBase, ...amMore, ...amFarm };
+const en = { ...enBase, ...enMore, ...enFarm, ...enMarket };
+const am = { ...amBase, ...amMore, ...amFarm, ...amMarket };
 const dict: Record<Lang, Record<string, string>> = { en, am };
 
 interface I18nValue {

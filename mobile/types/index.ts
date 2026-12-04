@@ -109,3 +109,42 @@ export interface Crop {
   farm?: { id: string; name: string };
   activities?: Activity[];
 }
+
+export interface Category { id: string; nameEn: string; nameAm: string | null }
+
+export interface Product {
+  id: string;
+  sellerId: string;
+  categoryId: string;
+  name: string;
+  description: string | null;
+  pricePerUnit: string;
+  unit: string;
+  quantityAvailable: string;
+  imageUrls: string[];
+  region: string | null;
+  status: "AVAILABLE" | "SOLD_OUT" | "HIDDEN";
+  category?: Category;
+  seller?: { id: string; fullName: string; phone?: string | null; email?: string | null };
+}
+
+export interface Party { id: string; fullName: string; phone: string | null }
+
+export interface OrderItem {
+  id: string;
+  quantity: string;
+  unitPrice: string;
+  product: { id: string; name: string; unit: string; imageUrls: string[] };
+}
+
+export interface Order {
+  id: string;
+  status: string;
+  totalAmount: string;
+  deliveryAddress: string | null;
+  note: string | null;
+  createdAt: string;
+  items: OrderItem[];
+  buyer: Party;
+  seller: Party;
+}
