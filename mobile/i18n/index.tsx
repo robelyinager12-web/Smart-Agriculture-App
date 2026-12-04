@@ -1,11 +1,15 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { langStore } from "@/services/storage";
-import { en } from "./en";
-import { am } from "./am";
+import { en as enBase } from "./en";
+import { am as amBase } from "./am";
+import { enMore } from "./en.more";
+import { amMore } from "./am.more";
 
 export type Lang = "en" | "am";
 export type TFn = (key: string) => string;
 
+const en = { ...enBase, ...enMore };
+const am = { ...amBase, ...amMore };
 const dict: Record<Lang, Record<string, string>> = { en, am };
 
 interface I18nValue {

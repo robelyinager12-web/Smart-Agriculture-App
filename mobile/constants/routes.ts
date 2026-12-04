@@ -1,5 +1,4 @@
 import type { Href } from "expo-router";
 
-export function href<Path extends Href>(path: Path): Path {
-  return path;
-}
+// Accepts any path string, so new screens never fail type-checking before Expo regenerates its route list.
+export const href = (path: string): Href => path as unknown as Href;

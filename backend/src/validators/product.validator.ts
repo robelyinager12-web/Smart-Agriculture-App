@@ -22,4 +22,5 @@ export const productQuerySchema = z.object({
   minPrice: z.coerce.number().min(0).optional(),
   maxPrice: z.coerce.number().min(0).optional(),
   mine: z.enum(["true", "false"]).optional(),
+  status: z.enum(["AVAILABLE", "SOLD_OUT", "HIDDEN"]).optional(),
 });

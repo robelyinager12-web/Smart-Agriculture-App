@@ -14,6 +14,7 @@ export async function list(actor: Actor, query: unknown) {
   const { page, limit, skip, take } = getPaging(query);
   const f = productQuerySchema.parse(query);
   const where: any = f.mine === "true" ? { sellerId: actor.id } : { status: "AVAILABLE" };
+  if (f.status && f.mine === "true") where.status = f.status;
   if (f.q) where.name = { contains: f.q, mode: "insensitive" };
   if (f.categoryId) where.categoryId = f.categoryId;
   if (f.region) where.region = { contains: f.region, mode: "insensitive" };
