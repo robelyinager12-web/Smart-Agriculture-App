@@ -76,3 +76,36 @@ export interface AppNotification {
   isRead: boolean;
   createdAt: string;
 }
+
+export interface FarmFull extends Farm {
+  region: string | null;
+  zone: string | null;
+  woreda: string | null;
+  sizeHectares: string | null;
+  soilType: string | null;
+  soilPh: string | null;
+  irrigationType: string | null;
+  _count?: { crops: number };
+}
+
+export interface Activity {
+  id: string;
+  type: string;
+  description: string | null;
+  activityDate: string;
+}
+
+export interface Crop {
+  id: string;
+  farmId: string;
+  name: string;
+  variety: string | null;
+  areaHectares: string | null;
+  plantingDate: string | null;
+  expectedHarvestDate: string | null;
+  stage: string;
+  status: string;
+  notes: string | null;
+  farm?: { id: string; name: string };
+  activities?: Activity[];
+}
