@@ -148,3 +148,37 @@ export interface Order {
   buyer: Party;
   seller: Party;
 }
+
+export interface Prediction { label: string; confidence: number }
+
+export interface DiseaseResult {
+  id: string;
+  imageUrl: string;
+  predictedDisease: string;
+  confidence: number;
+  alternatives: Prediction[] | null;
+  treatment: string | null;
+  isReliable: boolean;
+  needsExpertReview: boolean;
+  createdAt: string;
+  warning?: { en: string; am: string } | null;
+  disclaimer?: string;
+}
+
+export interface FertilizerResult {
+  id: string;
+  cropName: string;
+  stage: string;
+  fertilizerType: string;
+  applicationRate: string;
+  guidance: string;
+  safetyNotes: string;
+  soilNotes: string[];
+  disclaimer: string;
+}
+
+export interface CropAdvice {
+  recommendations: { crop: string; crop_am: string; fit_percent: number; reasons: string[] }[];
+  inputs_used: string[];
+  disclaimer: string;
+}

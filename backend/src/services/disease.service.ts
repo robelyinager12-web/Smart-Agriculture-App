@@ -29,6 +29,7 @@ async function callAi(imageUrl: string) {
   } catch {
     throw new ApiError(503, "AI service is unreachable. Please try again later.");
   }
+  if (res.status === 503) throw new ApiError(503, "Disease detection is not available yet because the AI model is not installed.");
   if (!res.ok) throw new ApiError(502, "AI service error");
   const parsed = aiResponse.safeParse(await res.json());
   if (!parsed.success) throw new ApiError(502, "AI service returned an unexpected response");
