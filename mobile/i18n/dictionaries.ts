@@ -8,6 +8,8 @@ import { enMarket } from "./en.market";
 import { amMarket } from "./am.market";
 import { enAi } from "./en.ai";
 import { amAi } from "./am.ai";
+import { enLearn } from "./en.learn";
+import { amLearn } from "./am.learn";
 
-export const en: Record<string, string> = { ...enBase, ...enMore, ...enFarm, ...enMarket, ...enAi };
-export const am: Record<string, string> = { ...amBase, ...amMore, ...amFarm, ...amMarket, ...amAi };
+export const en: Record<string, string> = { ...enBase, ...enMore, ...enFarm, ...enMarket, ...enAi, ...enLearn };
+export const am: Record<string, string> = { ...amBase, ...amMore, ...amFarm, ...amMarket, ...amAi, ...amLearn };

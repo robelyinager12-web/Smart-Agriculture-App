@@ -182,3 +182,57 @@ export interface CropAdvice {
   inputs_used: string[];
   disclaimer: string;
 }
+
+export interface Person { id: string; fullName: string; avatarUrl: string | null }
+
+export interface ConsultMessage {
+  id: string;
+  body: string;
+  imageUrls: string[];
+  createdAt: string;
+  sender: Person;
+}
+
+export interface Consultation {
+  id: string;
+  subject: string;
+  status: "OPEN" | "ANSWERED" | "CLOSED";
+  createdAt: string;
+  updatedAt: string;
+  farmer: Person;
+  expert: Person | null;
+  crop: { id: string; name: string } | null;
+  _count?: { messages: number };
+  messages?: ConsultMessage[];
+}
+
+export interface Resource {
+  id: string;
+  type: "ARTICLE" | "TUTORIAL" | "GUIDE" | "VIDEO" | "PEST_DISEASE";
+  titleEn: string;
+  titleAm: string | null;
+  contentEn: string | null;
+  contentAm: string | null;
+  videoUrl: string | null;
+  imageUrl: string | null;
+  category: string | null;
+  createdAt: string;
+  author: { id: string; fullName: string } | null;
+}
+
+export interface PriceRow {
+  id: string;
+  commodity: string;
+  market: string;
+  region: string | null;
+  price: string;
+  unit: string;
+  currency: string;
+  priceDate: string;
+  source: string;
+  sourceUrl: string | null;
+  isStale: boolean;
+}
+
+export interface PriceCompare { commodity: string; markets: PriceRow[] }
+export interface PriceHistory { commodity: string; market: string; points: PriceRow[] }

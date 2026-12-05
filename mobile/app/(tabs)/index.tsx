@@ -48,6 +48,9 @@ export default function Home() {
     { label: t("quick.market"), icon: "storefront", path: "/(tabs)/marketplace", show: true },
     { label: t("quick.assistant"), icon: "chatbubbles", path: "/(tabs)/ai-assistant", show: true },
     { label: t("quick.alerts"), icon: "notifications", path: "/notifications", show: true },
+    { label: t("quick.consult"), icon: "people", path: "/consultations", show: user?.role === "FARMER" || user?.role === "EXPERT" },
+    { label: t("quick.learn"), icon: "book", path: "/resources", show: true },
+    { label: t("quick.prices"), icon: "trending-up", path: "/market-prices", show: true },
   ];
 
   const unread = notes.data?.unreadCount ?? 0;
