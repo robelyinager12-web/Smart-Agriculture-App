@@ -25,3 +25,9 @@ export const langStore = {
   get: () => SecureStore.getItemAsync(LANG),
   set: (v: string) => SecureStore.setItemAsync(LANG, v),
 };
+
+// Per-device choice: "on", "off", or null when the user was never asked.
+export const pushPref = {
+  get: () => SecureStore.getItemAsync("push_pref"),
+  set: (v: "on" | "off") => SecureStore.setItemAsync("push_pref", v),
+};

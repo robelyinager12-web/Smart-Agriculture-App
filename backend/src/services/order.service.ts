@@ -1,3 +1,4 @@
+import { notify } from "./notification.service";
 import { OrderStatus, Prisma, Role } from "@prisma/client";
 import { prisma } from "../config/prisma";
 import { ApiError } from "../utils/apiError";
@@ -45,13 +46,7 @@ export async function create(buyer: Actor, data: { items: { productId: string; q
     include,
   });
 
-  await prisma.notification.create({
-    data: {
-      userId: sellerId, type: "PURCHASE_REQUEST",
-      title: "New purchase request", body: `${order.buyer.fullName} sent a purchase request`,
-      data: { orderId: order.id },
-    },
-  });
+  await notify(sellerId, "PURCHASE_REQUEST", "New purchase request", `${order.buyer.fullName} sent a purchase request`, { orderId: order.id }).catch(() => undefined);
   return order;
 }
 
@@ -105,15 +100,9 @@ export async function updateStatus(actor: Actor, id: string, next: OrderStatus) 
       });
     }
     await tx.order.update({ where: { id }, data: { status: next } });
-    await tx.notification.create({
-      data: {
-        userId: isSeller ? order.buyerId : order.sellerId,
-        type: "PURCHASE_REQUEST",
-        title: "Order update", body: `Order status changed to ${next}`,
-        data: { orderId: id, status: next },
-      },
-    });
   });
+
+  await notify(isSeller ? order.buyerId : order.sellerId, "PURCHASE_REQUEST", "Order update", `Order status changed to ${next}`, { orderId: id, status: next }).catch(() => undefined);
 
   return get(actor, id);
 }

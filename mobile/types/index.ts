@@ -236,3 +236,9 @@ export interface PriceRow {
 
 export interface PriceCompare { commodity: string; markets: PriceRow[] }
 export interface PriceHistory { commodity: string; market: string; points: PriceRow[] }
+
+export interface ProfileFull extends User {
+  farmerProfile?: { region: string | null; zone: string | null; woreda: string | null; kebele: string | null; bio: string | null } | null;
+  buyerProfile?: { businessName: string | null; address: string | null } | null;
+  expertProfile?: { specialization: string; qualifications: string | null; yearsExperience: number; bio: string | null; isVerified: boolean } | null;
+}

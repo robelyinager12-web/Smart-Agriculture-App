@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import * as authApi from "@/services/auth";
 import { setSessionExpiredHandler } from "@/services/api";
+import { clearServerPushToken } from "@/services/push";
 import { tokens } from "@/services/storage";
 import { useI18n } from "@/i18n";
 import type { RegisterInput, User } from "@/types";
@@ -14,6 +15,7 @@ interface AuthValue {
   signIn: (identifier: string, password: string) => Promise<void>;
   signUp: (input: RegisterInput) => Promise<void>;
   signOut: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
 const Ctx = createContext<AuthValue | null>(null);
@@ -64,9 +66,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setStatus("signedIn");
       },
       signOut: async () => {
+        // Stop this phone from receiving the account's pushes before the tokens are removed.
+        await clearServerPushToken();
         await authApi.logout();
         setUser(null);
         setStatus("signedOut");
+      },
+      refreshUser: async () => {
+        const u = await authApi.fetchProfile();
+        setUser(u);
       },
     }),
     [user, status, setLanguage],
